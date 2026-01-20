@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2025 Chimera-NAS Project Contributors
+#
+# SPDX-License-Identifier: Unlicense
+
+orig
+core
+core.*
+build
+publish.sh
+cap
+.DS_Store
+.cache
+private
+*.cap
+*.diff
+*.rej
+*.orig
+Testing
+compile_commands.json
+settings.local.json
+.serena
