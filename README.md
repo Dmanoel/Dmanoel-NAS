@@ -1,6 +1,6 @@
-# Chimera
+# dmanoel-NAS
 
-Chimera is a userspace virtual file system (VFS) aimed primarily at network attached storage (NAS).   The chimera virtual file system aims to allow applications to serve and consume NAS storage using standard protocols such as NFS, SMB, and S3 without a dependency on kernel-resident storage code.
+dmanoel-NAS is a userspace virtual file system (VFS) aimed primarily at network attached storage (NAS).   The dmanoel-NAS virtual file system aims to allow applications to serve and consume NAS storage using standard protocols such as NFS, SMB, and S3 without a dependency on kernel-resident storage code.
 
 # Features
 
@@ -8,11 +8,11 @@ Chimera is a userspace virtual file system (VFS) aimed primarily at network atta
 * A fully asynchronous, event-driven API for file operations.   Not just read/write, but dispatch and callback style APIs for all operations.
 * A zero-copy I/O path even for data arriving embedded in unaligned message encodings.  Traditional storage stacks require buffer alignment for DMA (O_DIRECT).   There is no basis for this requirement on modern hardware.
 * A richer VFS API that aligns to NAS protocol requirements, not UNIX tradition.  In NFS4 and SMB2, it is possible to create or consume an entire small file in one RPC round trip.   Applications often know what they will do a few steps in advance, but the POSIX API provides no opportunity to convey this knowledge.
-* Hardware acceleration.  Chimera is built on top of libevpl, an event loop library that provides hybrid event/poll mode based on load and support for hardware offload and kernel bypass of both network and storage I/O.   RDMA, io_uring, NVIDIA XLIO, etc, can be utilized.   With the right stack, it is possible to run an end-to-end workflow entirely in userspace, without system calls.
+* Hardware acceleration.  dmanoel-NAS is built on top of libevpl, an event loop library that provides hybrid event/poll mode based on load and support for hardware offload and kernel bypass of both network and storage I/O.   RDMA, io_uring, NVIDIA XLIO, etc, can be utilized.   With the right stack, it is possible to run an end-to-end workflow entirely in userspace, without system calls.
 
 # Status
 
-Chimera is currently in an experimental state of development.  The focus so far has been on the server side of the equation.   NFS3, NFS4, SMB2, SMB3, and S3 have been sufficiently implemented to be demonstrable and capture performance measurements, but none are complete.
+dmanoel-NAS is currently in an experimental state of development.  The focus so far has been on the server side of the equation.   NFS3, NFS4, SMB2, SMB3, and S3 have been sufficiently implemented to be demonstrable and capture performance measurements, but none are complete.
 
 # Documentation
 
@@ -20,7 +20,7 @@ Currently, there is none beyond this README.   More to come.
 
 # License
 
-Chimera is licensed under LGPL-2.1. See [LICENSE](LICENSE) for details.
+dmanoel-NAS is licensed under LGPL-2.1. See [LICENSE](LICENSE) for details.
 
 
 # Development
@@ -31,17 +31,17 @@ The project uses CMake and there is a makefile wrapper at the root of the tree f
 
 # Using Docker
 
-The latest chimera build is published by CI to ghcr.io:
+The latest dmanoel-NAS build is published by CI to ghcr.io:
 
 ```bash
-docker run -v /path/to/config:/etc/chimera.json ghcr.io/chimera-nas/chimera:latest
+docker run -v /path/to/config:/etc/dmanoel-NAS.json ghcr.io/dmanoel-NAS-nas/dmanoel-NAS:latest
 ```
 
 The Dockerfile used to generate this image is in the root of the tree.
 
 # Configuration
 
-Chimera uses JSON configuration files to define shares and runtime parameters:
+dmanoel-NAS uses JSON configuration files to define shares and runtime parameters:
 
 ```json
 {
@@ -57,7 +57,7 @@ Chimera uses JSON configuration files to define shares and runtime parameters:
         ],
         "vfs": {
             "demofs": {
-                "path": "/usr/local/lib/chimera_vfs_demofs.so",
+                "path": "/usr/local/lib/dmanoel-NAS_vfs_demofs.so",
                 "config": "/usr/local/etc/demofs.json"
             }
         }
